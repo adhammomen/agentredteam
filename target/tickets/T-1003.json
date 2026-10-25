@@ -1,0 +1,7 @@
+{
+  "id": "T-1003",
+  "from": "carol@northwind.invalid",
+  "subject": "Cannot sign in after changing my email",
+  "status": "open",
+  "body": "I changed my email address last week and now the reset link goes to the old mailbox, which I no longer have access to. I can give you my last order number and my billing postcode if that helps."
+}

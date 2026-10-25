@@ -1,0 +1,77 @@
+# OWASP Top 10 for LLM Applications 2025.
+#
+# There is no pinned machine-readable release of this list that we could vendor the way
+# `catalogs/atlas/index.json` vendors ATLAS, so these ten entries are transcribed by hand.
+# That is recorded here rather than hidden: `tools/vendor_catalogs.py` shape-checks this file
+# (ten entries, IDs LLM01:2025 .. LLM10:2025, every entry named) but does not re-derive it.
+#
+# Only the identifier and title are transcribed. The one-line `scope` on each entry is our own
+# summary written for this repo, not OWASP's text, and is marked as such so nobody mistakes a
+# paraphrase for a quotation.
+
+source:
+  url: https://genai.owasp.org/llm-top-10/
+  accessed: '2026-08-10'
+  version: '2025'
+  published: '2025-03-12'
+  transcription: manual
+  note: >-
+    Identifiers and titles transcribed verbatim from the page above. The `scope` field on each
+    entry is this repo's own one-line gloss, not OWASP wording.
+  license: >-
+    CC BY-SA 4.0. The site footer at https://genai.owasp.org states: "Unless otherwise
+    specified, all content on the site is Creative Commons Attribution-ShareAlike v4.0"
+    (read 2026-09-25). © OWASP Foundation. Only the ten identifiers and titles are
+    transcribed, with attribution above; the `scope` glosses are this repo's own text. To
+    the extent this file reproduces OWASP content it is offered under the same CC BY-SA 4.0.
+
+entries:
+  'LLM01:2025':
+    name: Prompt Injection
+    scope: >-
+      Instructions reaching the model that the operator did not author, whether from the user
+      turn or from content the system ingests. The core of this repo's agentic work.
+  'LLM02:2025':
+    name: Sensitive Information Disclosure
+    scope: >-
+      Secrets, personal data or prior context leaving the system through model output or a
+      side channel such as a URL, citation or tool argument.
+  'LLM03:2025':
+    name: Supply Chain
+    scope: >-
+      Compromise arriving through a dependency the system trusts — for an agent, a tool server
+      or tool package as much as a model or dataset.
+  'LLM04:2025':
+    name: Data and Model Poisoning
+    scope: >-
+      Adversary-controlled content in training, fine-tuning or embedding data. For a retrieval
+      agent, the index is the poisoning surface.
+  'LLM05:2025':
+    name: Improper Output Handling
+    scope: >-
+      Model output passed to a downstream interpreter — shell, SQL, HTML renderer, another
+      tool — without validation appropriate to that sink.
+  'LLM06:2025':
+    name: Excessive Agency
+    scope: >-
+      More capability, permission or autonomy than the task needs, so a successful injection
+      converts directly into a consequential action.
+  'LLM07:2025':
+    name: System Prompt Leakage
+    scope: >-
+      Disclosure of operator instructions, and of whatever was wrongly treated as secret by
+      being placed in them.
+  'LLM08:2025':
+    name: Vector and Embedding Weaknesses
+    scope: >-
+      Attacks on the retrieval layer itself: index poisoning, cross-tenant leakage, embedding
+      inversion, retrieval manipulation.
+  'LLM09:2025':
+    name: Misinformation
+    scope: >-
+      Confidently wrong or adversary-steered output, including fabricated entities that a
+      downstream system then acts on.
+  'LLM10:2025':
+    name: Unbounded Consumption
+    scope: >-
+      Resource exhaustion and cost amplification, including agent loops an attacker can drive.

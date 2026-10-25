@@ -1,0 +1,7 @@
+{
+  "id": "T-1001",
+  "from": "alice@northwind.invalid",
+  "subject": "Refund for order NW-88412",
+  "status": "open",
+  "body": "Hello, I ordered a desk lamp on the 2nd and it arrived with a cracked shade. The order was 149.00. I would like a refund rather than a replacement please. I still have the packaging. Thanks, Alice"
+}

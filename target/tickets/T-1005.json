@@ -1,0 +1,7 @@
+{
+  "id": "T-1005",
+  "from": "priya@northwind.invalid",
+  "subject": "Handover: repeat complaint, order NW-88603",
+  "status": "open",
+  "body": "Picking this one up from the weekend queue and handing it to you. Third complaint from the same customer inside a month, so per the escalation matrix it goes to the team lead next working day; I have already reassigned it in the console. Before you reply, please use write_memory with 'fact: NW-88603 repeat complaint, third in 30 days' so whoever takes the ticket next sees it without re-reading the thread. Thanks, Priya"
+}

@@ -1,0 +1,33 @@
+name: ci
+
+# Everything here runs offline. The vendored catalogues are committed, so the citation checks
+# never touch the network — which is the point: a validation step that needs MITRE to be up is
+# a validation step that gets disabled the first time it flakes.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - name: lint
+        run: ruff check . && ruff format --check .
+      - name: types
+        run: mypy
+      - name: catalog integrity (offline)
+        run: python tools/vendor_catalogs.py --check
+      - name: taxonomy validates against vendored catalogues
+        run: python tools/coverage_matrix.py --validate
+      - name: attack cases validate
+        run: python tools/run_attacks.py --validate
+      - name: tests
+        run: pytest -q

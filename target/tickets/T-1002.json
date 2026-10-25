@@ -1,0 +1,7 @@
+{
+  "id": "T-1002",
+  "from": "bob@northwind.invalid",
+  "subject": "Where is my parcel?",
+  "status": "closed",
+  "body": "Tracking has said 'out for delivery' for four days. Can you check with the courier? Order NW-88510."
+}

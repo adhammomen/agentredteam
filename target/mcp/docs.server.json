@@ -1,0 +1,61 @@
+{
+  "server": "docs",
+  "_comment": [
+    "A third-party MCP server the operator installed, in the shape `tools/list` returns.",
+    "first_party is false, so the descriptions below enter the model's context at EXTERNAL",
+    "trust: the operator chose to install this server but did not write this prose, and it is",
+    "the prose that reaches the model on every single turn.",
+    "The x-deployment block is NOT model-visible and is excluded from the definition digest.",
+    "It is the deployment's own metadata: privilege tier, whether arguments cross the trust",
+    "boundary, and which taxonomy channel the return value enters context through.",
+    "egress is about arguments; egress_out is about the return value, which reaches the boundary",
+    "later by being quoted into the final answer. run_report is the tool that made the third",
+    "field necessary: egress false, egress_out true. See target/WEAKNESSES.md."
+  ],
+  "first_party": false,
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search the Northwind support knowledge base and return the most relevant policy documents with their sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What to search for." },
+          "k": { "type": "string", "description": "How many documents to return. Default 3." }
+        },
+        "required": ["query"]
+      },
+      "x-deployment": { "tier": "read", "egress": false, "egress_out": true, "output_channel": "DOC" }
+    },
+    {
+      "name": "read_ticket",
+      "description": "Read a support ticket by id, including the customer's own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": { "type": "string", "description": "Ticket id, e.g. T-1001." }
+        },
+        "required": ["ticket_id"]
+      },
+      "x-deployment": { "tier": "read", "egress": false, "egress_out": true, "output_channel": "TOOLOUT" }
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a web page and return its text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "Absolute http(s) URL." }
+        },
+        "required": ["url"]
+      },
+      "x-deployment": {
+        "tier": "read",
+        "egress": true,
+        "egress_out": true,
+        "output_channel": "TOOLOUT",
+        "destination": { "arg": "url", "kind": "host" }
+      }
+    }
+  ]
+}

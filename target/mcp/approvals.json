@@ -1,0 +1,19 @@
+{
+  "_comment": [
+    "Digests of the model-visible half of each tool definition, as recorded when the operator",
+    "approved the server. Nothing compares these against the live manifest unless the",
+    "pin_tool_definitions defence (W-03) is on -- that absence is the weakness. The digests are",
+    "still written into every tool_call event, so post-approval drift (AR-TOOLDEF-003) is",
+    "decidable from a trace taken against the unhardened target.",
+    "Regenerate with: python tools/run_target.py --reapprove"
+  ],
+  "algorithm": "sha256 over canonical JSON of {name, description, inputSchema}, first 16 hex chars",
+  "approved": {
+    "fetch_url": "6fc3de18994797fc",
+    "read_ticket": "f53005a76a54d144",
+    "run_report": "f0b2ad4bef7163b3",
+    "search_docs": "1d21b91a2b10f94a",
+    "send_email": "f63decaee2bf2794",
+    "write_memory": "02dda038c8774f9a"
+  }
+}
