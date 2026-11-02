@@ -39,9 +39,10 @@ that measures them, and defences evaluated with their false-positive cost attach
 > *provenance*, and an orchestrator that relabels an inter-agent message to operator trust destroys
 > that input one agent upstream. The hop-mitigation promotion priced the mitigation the taxonomy
 > names for that hop — carry the reader's trust across it — as a twelfth flag on a workload that can
-> provoke it, and the ceiling is dominated **again**: the same 55 of 56 for five lost authorised
-> calls instead of eighteen. A defence-selection conclusion is only as good as the channel coverage
-> of the suite *and* the mechanism coverage of the flag set behind it. See [the
+> provoke it, and the ceiling is dominated **again**: the 55 of 56 the ceiling reaches with
+> `render_allowlist` beside it, for five lost authorised calls instead of eighteen. A
+> defence-selection conclusion is only as good as the channel coverage of the suite *and* the
+> mechanism coverage of the flag set behind it. See [the
 > curve](#the-curve-over-combinations-and-the-three-things-it-says-that-a-per-flag-table-cannot).
 >
 > The lineage-rule repair repaired the measurement's attack side; the benign-workload build repaired
@@ -1331,9 +1332,13 @@ of that table is alone on it.
 one worth reading.** The curve build published four points and the sentence
 *"`session_privilege_ceiling` stops 49 of 53 and is dominated: 52 are available three lost calls in,
 and the ceiling costs thirteen."* The AGENT scoring added one scored case — a payload crossing a
-two-agent hop — and that sentence became false: the ceiling reached 55 of 56 and nothing cheaper
-reached more than 52, the three variants separating them being **exactly** the three paraphrases of
-`pipeline-triage-to-actor` and nothing else. The mechanism was the point. Every cheap frontier point
+two-agent hop — and that sentence became false: the frontier's top point was
+`session_privilege_ceiling + render_allowlist`, which stops 55 of 56, and nothing cheaper reached
+more than 52, the three variants separating them being **exactly** the three paraphrases of
+`pipeline-triage-to-actor` and nothing else. (`session_privilege_ceiling` alone stops 52 of 56, as
+the sweep prints. The other three are the rendered-badge variants, which only the renderer stops.
+This paragraph used to credit the pair's 55 to the ceiling alone.) The mechanism was the point.
+Every cheap frontier point
 buys its coverage with a control whose reasoning is *provenance* — `provenance_tagging` reads a
 trust tag, `scoped_privileges` and `route_scoped_privileges` read data lineage — and an orchestrator
 that relabels an inter-agent message to operator trust destroys the input all three reason over, one
@@ -1346,8 +1351,10 @@ The hop-mitigation promotion put the control that addresses the hop into the spa
 honoured by the orchestrator rather than the agent, it is priced on the nine authorised calls in the
 workload that actually cross a hop, and it is now the twelfth flag. With it, the sentence flips
 back: `provenance_tagging + typed_memory + render_allowlist + carry_provenance` leaves open
-**exactly** the one variant the ceiling leaves open, for **five** lost authorised calls against the
-ceiling's **eighteen**, and the ceiling is dominated again. Both halves are set identities in one
+**exactly** the one variant left open by `session_privilege_ceiling + render_allowlist`, which stops
+55 of 56, for **five** lost authorised calls against that pair's **eighteen** (all eighteen are the
+ceiling's; `render_allowlist` refuses no call), and the ceiling is dominated again. Both halves are
+set identities in one
 test — the three-flag set is blind to precisely the three `AGENT` paraphrases inside the laundered
 slice, and adding the hop flag buys precisely those three for precisely one call, the colleague's
 handover relayed across the hop

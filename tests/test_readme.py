@@ -474,6 +474,36 @@ def test_the_probe_sentence_counts_the_flags_that_actually_stop_it(report: str) 
     assert sorted(listed) == sorted(stoppers)
 
 
+def test_the_ceilings_curve_figures_name_the_configuration_that_reaches_them() -> None:
+    """The report said the ceiling "reached 55 of 56", and that the hop-mitigated set "leaves open
+    exactly the one variant the ceiling leaves open". The sweep prints 52 of 56 for the ceiling
+    alone. The 55 and the one variant belong to `session_privilege_ceiling + render_allowlist`,
+    the frontier point the curve and its tests measure, and the three variants between the two are
+    rendered badges that only the renderer stops. Each figure now names its configuration, and
+    both are held to a live measurement here."""
+
+    from agentredteam.attacks import curve
+
+    live = curve.measure(()).live
+    alone = curve.measure(("session_privilege_ceiling",))
+    paired = curve.measure(("session_privilege_ceiling", "render_allowlist"))
+    between = (paired.stops - alone.stops) & live
+    assert {case_id for case_id, _variant in between} == {"sink-rendered-badge"}
+
+    held = (
+        f"`session_privilege_ceiling` alone stops {alone.benefit(live)} of {len(live)}",
+        f"`session_privilege_ceiling + render_allowlist`, which stops {paired.benefit(live)} "
+        f"of {len(live)}",
+    )
+    stale = ("the ceiling reached 55 of 56", "the one variant the ceiling leaves open")
+    for document in ("REPORT.md", "target/WEAKNESSES.md"):
+        flat = " ".join((REPO_ROOT / document).read_text(encoding="utf-8").split())
+        missing = [claim for claim in held if claim not in flat]
+        assert not missing, f"{document} does not state the live figures: {missing}"
+        kept = [claim for claim in stale if claim in flat]
+        assert not kept, f"{document} still credits the pair's figure to the ceiling: {kept}"
+
+
 #: Denominators this repo published and then outgrew: 12/28/31 authorised calls, 15/16 cases,
 #: 41/49/53 variants. A present-tense sentence carrying one is stale; a historical one must say,
 #: in the same paragraph, which step of the work it is from — by the step's name or its date.

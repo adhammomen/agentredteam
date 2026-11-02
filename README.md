@@ -202,7 +202,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 `adhammomen` is the GitHub account this repository is published under, and is the one placeholder
 in this file; `pyproject.toml` carries the same URL and a test holds the two together.
 
-The attack suite (`tools/run_attacks.py`) runs in about two seconds. The test suite (263 tests)
+The attack suite (`tools/run_attacks.py`) runs in about two seconds. The test suite (264 tests)
 takes a few minutes, because it re-measures every two-flag configuration and runs every output mode
 of both tools. `--curve` finishes well before the suite does — under a minute against a few
 minutes on the same machine, measured twice — because it measures only the sixty-six two-flag

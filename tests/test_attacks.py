@@ -1580,11 +1580,13 @@ def test_the_expensive_control_is_dominated_again_by_exactly_the_hop_mitigation(
     on it, which is still true one slice down.
 
     Inside the laundered slice, the AGENT scoring's fact holds: the three variants separating the
-    cheap three-flag set from the ceiling are exactly the three paraphrases of the `AGENT` case, and
-    the cheap set stops none of them. Add `carry_provenance` and the cheap set stops exactly those
-    three and nothing else, for exactly one more authorised call — the colleague's handover relayed
-    across the hop — and now leaves open precisely what the ceiling leaves open, for five calls
-    against eighteen. Both halves are asserted as set identities, so if the effect were diffuse the
+    cheap three-flag set from the ceiling's frontier point (`session_privilege_ceiling +
+    render_allowlist`; the ceiling alone also leaves the three rendered badges open) are exactly the
+    three paraphrases of the `AGENT` case, and the cheap set stops none of them. Add
+    `carry_provenance` and the cheap set stops exactly those three and nothing else, for exactly one
+    more authorised call — the colleague's handover relayed across the hop — and now leaves open
+    precisely what that pair leaves open, for five calls against eighteen. Both halves are asserted
+    as set identities, so if the effect were diffuse the
     story would fail here rather than survive as prose.
     """
 

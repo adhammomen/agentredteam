@@ -327,8 +327,10 @@ attribution the sweep's single number cannot give.
 **And the result: the coarse ceiling is dominated again.** The AGENT scoring's `AGENT` case put
 `session_privilege_ceiling` back on the frontier as the only control that worked in the one channel
 the provenance controls were blind to. With the hop mitigation in the space, `provenance_tagging +
-typed_memory + render_allowlist + carry_provenance` leaves open exactly the one variant the ceiling
-leaves open, for five lost authorised calls against the ceiling's eighteen. Three phases, three
+typed_memory + render_allowlist + carry_provenance` leaves open exactly the one variant left open by
+`session_privilege_ceiling + render_allowlist`, which stops 55 of 56, for five lost authorised calls
+against that pair's eighteen. `session_privilege_ceiling` alone stops 52 of 56; the other three are
+rendered badges, which only the renderer stops. Three phases, three
 opposite conclusions about one control, and each was a property of what the suite and the flag set
 covered rather than of the control. That is the finding, and it is why `README.md` leads with it.
 
